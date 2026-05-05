@@ -1,0 +1,168 @@
+/* RouteIQ — Dark Industrial Cyber Theme */
+
+:root {
+  --bg-void: #050810;
+  --bg-deep: #080d1a;
+  --bg-panel: #0d1525;
+  --bg-card: #111d30;
+  --bg-elevated: #162240;
+
+  --accent-cyan: #00d4ff;
+  --accent-green: #00ff88;
+  --accent-amber: #ffb300;
+  --accent-red: #ff4060;
+  --accent-purple: #a855f7;
+  --accent-quantum: #7c3aed;
+
+  --text-primary: #e8f4f8;
+  --text-secondary: #7da5c4;
+  --text-muted: #3d5a78;
+  --text-code: #00d4ff;
+
+  --border-subtle: rgba(0, 212, 255, 0.08);
+  --border-active: rgba(0, 212, 255, 0.3);
+  --border-glow: rgba(0, 212, 255, 0.6);
+
+  --algo-dijkstra: #3b82f6;
+  --algo-astar: #10b981;
+  --algo-ml: #f59e0b;
+  --algo-quantum: #8b5cf6;
+
+  --font-mono: 'Space Mono', 'Courier New', monospace;
+  --font-sans: 'Outfit', 'Segoe UI', sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-glow: 0 0 20px rgba(0, 212, 255, 0.15);
+  --shadow-panel: 0 4px 24px rgba(0, 0, 0, 0.5);
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--border-active); border-radius: 2px; }
+
+/* Animations */
+@keyframes pulse-cyan {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes slide-in-left {
+  from { transform: translateX(-20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slide-in-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes quantum-flicker {
+  0%, 100% { opacity: 1; text-shadow: 0 0 8px var(--accent-quantum); }
+  25% { opacity: 0.7; }
+  50% { opacity: 1; text-shadow: 0 0 20px var(--accent-quantum); }
+  75% { opacity: 0.8; }
+}
+
+.animate-in { animation: slide-in-up 0.3s ease forwards; }
+.animate-spin { animation: spin 1s linear infinite; }
+.animate-quantum { animation: quantum-flicker 2s ease-in-out infinite; }
+.animate-pulse { animation: pulse-cyan 1.5s ease-in-out infinite; }
+
+/* Leaflet overrides */
+.leaflet-container { background: #0a1628 !important; }
+.leaflet-tile { filter: saturate(0.4) brightness(0.7) hue-rotate(180deg); }
+.leaflet-control-zoom a {
+  background: var(--bg-card) !important;
+  color: var(--accent-cyan) !important;
+  border-color: var(--border-active) !important;
+}
+.leaflet-popup-content-wrapper {
+  background: var(--bg-panel) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-md) !important;
+}
+.leaflet-popup-tip { background: var(--bg-panel) !important; }
+
+/* Utility classes */
+.mono { font-family: var(--font-mono); }
+.text-cyan { color: var(--accent-cyan); }
+.text-green { color: var(--accent-green); }
+.text-amber { color: var(--accent-amber); }
+.text-red { color: var(--accent-red); }
+.text-purple { color: var(--accent-purple); }
+.text-muted { color: var(--text-muted); }
+
+.bg-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+}
+
+.glow-cyan { box-shadow: 0 0 12px rgba(0, 212, 255, 0.3); }
+.glow-green { box-shadow: 0 0 12px rgba(0, 255, 136, 0.3); }
+.glow-purple { box-shadow: 0 0 12px rgba(139, 92, 246, 0.3); }
+
+/* Input styles */
+input, select, textarea {
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.15);
+}
+
+/* Button base */
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(90deg,
+    var(--bg-card) 25%,
+    var(--bg-elevated) 50%,
+    var(--bg-card) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
